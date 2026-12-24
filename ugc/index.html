@@ -234,6 +234,7 @@ dialog::backdrop{background:rgba(5,4,10,.88);backdrop-filter:blur(8px)}
         <button type="button" data-f="avatar" aria-pressed="false">AI avatar</button>
         <button type="button" data-f="spec" aria-pressed="false">Spec ads</button>
         <button type="button" data-f="motion" aria-pressed="false">Motion</button>
+        <button type="button" data-f="anime" aria-pressed="false">Anime &amp; fantasy</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -322,6 +323,8 @@ const WORK = [
   { id: "spec-savings-app", title: "Jarly · savings app", tag: "Spec ad", cls: "spec", f: "spec motion", desc: "Animated app UI ad, HyperFrames · 15s" },
   { id: "new-arrivals", title: "New Arrivals · fashion drop", tag: "Motion", cls: "", f: "motion", desc: "Collection teaser loop · 6s" },
   { id: "one-piece-fan-concept", title: "Where is the One Piece?", tag: "Fan concept", cls: "fan", f: "motion", desc: "Light-drawn story animation, HyperFrames · 32s", wide: true },
+  { id: "anime-hammer-vs-chrome", title: "Hammer vs. Chrome · anime version", tag: "AI concept", cls: "spec", f: "anime", desc: "Anime fight scene made with Kling: bold ink lines, impact frames and fast cuts, with sound · 45s", wide: true },
+  { id: "cinematic-hammer-vs-chrome", title: "Hammer vs. Chrome · live-action version", tag: "AI concept", cls: "spec", f: "anime", desc: "The same fight in a realistic fantasy-film style, made with Kling, with sound · 45s", wide: true },
 ];
 const play = '<svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="#0A0910"/></svg>';
 const grid = document.getElementById("grid");
@@ -351,7 +354,7 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
   document.querySelectorAll(".item").forEach(it => it.classList.toggle("hide", f !== "all" && !it.dataset.f.split(" ").includes(f)));
 }));
 
-/* deep link: ugc/#avatar (or #spec, #local, #motion) opens the grid already filtered */
+/* deep link: ugc/#avatar (or #spec, #local, #motion, #anime) opens the grid already filtered */
 const deep = document.querySelector(`.filters button[data-f="${location.hash.slice(1)}"]`);
 if (deep) { deep.click(); document.getElementById("work").scrollIntoView(); }
 
