@@ -32,7 +32,7 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
 h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance;margin:0}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.label{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.label{font-size:.88rem;font-weight:600;color:var(--dim)}
 
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .nav{display:flex;justify-content:space-between;align-items:center;height:60px}
@@ -69,6 +69,46 @@ section{padding-block:64px 8px}
 .sh h2{font-size:clamp(2rem,4.6vw,3.2rem)}
 .sh p{color:var(--dim);max-width:60ch;margin:10px 0 0}
 
+/* hero band with the live balance scale */
+body{overflow-x:clip}
+.heroband{background:#0b3f2e;color:#fff}
+.heroband .hero p{color:#c9dfd4}.heroband .label{color:#f2c230}
+.heroband .hero h1 em{color:#fff;z-index:0}.heroband .hero h1 em::after{background:#0e8f5f}
+.heroband .chip{border-color:#fff}.heroband .chip.g{background:#fff;color:#0b3f2e}
+.heroband .btn{border-color:#fff;color:#fff}.heroband .btn.p{background:#f2c230;border-color:#f2c230;color:#2b2200}
+.scale{position:relative}.scale svg{width:100%;height:auto;display:block;overflow:visible}
+.scale text{font-family:var(--body);font-weight:600;font-size:17px;text-anchor:middle}
+.scale .v{font-family:var(--mono);font-size:19px}
+.gap{text-align:center;margin-top:4px}.gap b{display:block;font-family:var(--mono);font-size:clamp(2rem,5vw,2.9rem);font-weight:600;line-height:1.1}
+.stamp{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%) rotate(-11deg) scale(1.7);opacity:0;border:5px solid #f2c230;color:#f2c230;background:#0b3f2e;border-radius:10px;padding:4px 18px;font:800 clamp(1.4rem,3.6vw,2.1rem)/1.1 var(--display);transition:transform .28s cubic-bezier(.2,1.6,.4,1),opacity .15s;pointer-events:none}
+.stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-11deg)}
+
+/* practice: code each bank line yourself */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media (max-width:1000px){.desk{grid-template-columns:minmax(0,1fr)}}
+.desk .close{position:sticky;top:80px;box-shadow:none}
+@media (max-width:1000px){.desk .close{position:static}}
+.tick.o{background:transparent;border:2px solid var(--rule)}
+tr.ask td{white-space:normal;background:var(--green-soft);padding:14px}
+.ask .q{font-weight:600;margin-bottom:10px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.pick button:hover{background:var(--ink);color:var(--paper)}
+.pick button.no{border-color:var(--red);color:var(--red);text-decoration:line-through;background:transparent}
+.why{margin-top:10px;min-height:1.6em;font-size:.95rem}
+tr.open td{background:var(--green-soft);border-bottom-color:transparent}
+@media (max-width:620px){
+  .rec table{table-layout:fixed}.rec th:nth-child(1){width:72px}.rec th:nth-child(4){width:112px}
+  #rRows td:nth-child(3),#rRows td:nth-child(5),.rec th:nth-child(3),.rec th:nth-child(5){display:none}
+  .rec td,.rec th{padding-inline:12px}#rRows td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
+  tr.done td{background:var(--green-soft)}.pick button{flex:1 1 100%}
+  .heroband .cta a[href="#reports"]{display:none}}
+
+/* where each dollar went */
+.dollar{display:flex;border-radius:14px;overflow:hidden;margin-bottom:22px;min-height:104px}
+.dollar div{padding:14px 16px;color:#fff;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.dollar b{font:800 clamp(1.7rem,4.6vw,2.8rem)/1 var(--display)}.dollar span{font-size:.92rem;font-weight:600}
+
 /* reconciliation */
 .rec{background:var(--paper);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
 .recbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}
@@ -76,7 +116,8 @@ section{padding-block:64px 8px}
 .recbar b{display:block;font-size:1.35rem;font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600}
 .recbar .diff b{color:var(--red)} .recbar .diff.ok b{color:var(--green)}
 .recbar .act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-@media (max-width:760px){.recbar{grid-template-columns:1fr 1fr}.recbar .act{grid-column:1/-1}}
+@media (max-width:760px){.recbar{grid-template-columns:1fr 1fr}.recbar .act,.recbar .diff{grid-column:1/-1}}
+@media (max-width:620px){.dollar div{padding:12px 9px}.dollar span{font-size:.82rem}}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.94rem}
 th{text-align:left;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:10px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
@@ -145,35 +186,34 @@ footer{border-top:1px solid var(--rule);padding-block:22px 36px;color:var(--dim)
 </div></header>
 
 <main>
-<div class="wrap hero">
+<div class="heroband"><div class="wrap hero">
   <div>
     <span class="label">Bookkeeper · Xero &amp; QuickBooks Online</span>
     <h1 style="margin-top:14px">Books that <em>balance</em>, every month.</h1>
     <p>I categorize your transactions, reconcile every account, and send a clear Profit &amp; Loss and Balance Sheet each month. When something is unclear, I ask you instead of guessing.</p>
     <div class="chips"><span class="chip g">Xero</span><span class="chip g">QuickBooks Online</span><span class="chip">Stripe</span><span class="chip">PayPal</span><span class="chip">Excel &amp; Google Sheets</span></div>
-    <div class="cta"><a class="btn p" href="#reconcile">Try the reconciliation</a><a class="btn" href="#reports">See a month-end pack</a></div>
+    <div class="cta"><button class="btn p" id="heroGo" type="button">Balance the books</button><a class="btn" href="#reconcile">Do it yourself</a><a class="btn" href="#reports">See a month-end pack</a></div>
   </div>
-  <div class="close" aria-label="Month-end close checklist, sample client">
-    <span class="label">Month-end close · <span id="hClient"></span></span>
-    <h3 id="hPeriod"></h3>
-    <ul>
-      <li><span class="tick">✓</span><div>Bank feed categorized<small><span id="hTx" class="num"></span> transactions coded</small></div><span class="num">Done</span></li>
-      <li><span class="tick">✓</span><div>Checking reconciled<small>Statement matches the books</small></div><span class="num">0.00</span></li>
-      <li><span class="tick">✓</span><div>Stripe &amp; PayPal cleared<small>Gross sales, fees and payouts split out</small></div><span class="num">0.00</span></li>
-      <li><span class="tick w">?</span><div>1 item parked in Suspense<small>Question sent to the client</small></div><span class="num" id="hSusp"></span></li>
-      <li><span class="tick">✓</span><div>P&amp;L and Balance Sheet sent<small>Net income <span id="hNet" class="num"></span></small></div><span class="num">Sent</span></li>
-    </ul>
+  <div class="scale" role="img" aria-label="Balance scale: the bank statement on one side, the books on the other. It levels when they agree.">
+    <svg viewBox="0 0 520 380">
+      <path d="M170 366h180l-22-24H192z" fill="#f2c230"/><path d="M250 84h20l9 258h-38z" fill="#f2c230"/><path d="M260 84h10l9 258h-19z" fill="#cf9f12"/>
+      <g id="beam"><path d="M62 86h396l8 6-8 6H62l-8-6z" fill="#fff"/></g><circle cx="260" cy="92" r="17" fill="#f2c230" stroke="#0b3f2e" stroke-width="5"/>
+      <g id="panL"><path d="M0 0-68 132M0 0 68 132" stroke="#fff" stroke-width="3" fill="none"/><g fill="#fff"><path d="M-38 60h76v72h-76z"/></g><path d="M-26 76h52M-26 90h52M-26 104h34" stroke="#0b3f2e" stroke-width="5"/><path d="M-84 132H84Q70 168 0 168T-84 132z" fill="#0e8f5f"/><text y="196" fill="#fff">Bank says</text><text y="221" class="v" fill="#fff" id="sL"></text></g>
+      <g id="panR"><path d="M0 0-68 132M0 0 68 132" stroke="#fff" stroke-width="3" fill="none"/><path d="M-46 74h92v58h-92z" fill="#f2c230"/><path d="M-46 74h12v58h-12z" fill="#cf9f12"/><path d="M-20 92h52M-20 108h36" stroke="#5c4500" stroke-width="5"/><path d="M-84 132H84Q70 168 0 168T-84 132z" fill="#0e8f5f"/><text y="196" fill="#fff">Books say</text><text y="221" class="v" fill="#fff" id="sR"></text></g>
+    </svg>
+    <div class="gap"><span class="label">Difference</span><b id="sD"></b></div>
+    <div class="stamp" id="stamp" aria-hidden="true">Balanced</div>
   </div>
-</div>
+</div></div>
 
 <section id="reconcile" class="wrap">
-  <div class="sh"><div><h2>Reconcile a month</h2><p>A sample bank statement for a fictional online candle shop. Tap a line to match it to the books, or reconcile everything at once. Watch the difference go to zero.</p></div></div>
-  <div class="rec">
+  <div class="sh"><div><h2>Be the bookkeeper for a month</h2><p>A sample bank statement for a fictional online candle shop. Tap a line and choose where it belongs. A wrong pick tells you why. The scale above levels as you go.</p></div></div>
+  <div class="desk"><div class="rec">
     <div class="recbar">
       <div><span class="label">Statement balance</span><b id="rStmt"></b></div>
       <div><span class="label">Reconciled in books</span><b id="rBook"></b></div>
       <div class="diff" id="rDiffBox"><span class="label">Difference</span><b id="rDiff"></b></div>
-      <div class="act"><button class="btn p" id="rAll" type="button">Reconcile all</button><button class="btn" id="rReset" type="button">Reset</button></div>
+      <div class="act"><button class="btn p" id="rAll" type="button">Finish it for me</button><button class="btn" id="rReset" type="button">Reset</button></div>
     </div>
     <div class="tbl"><table>
       <thead><tr><th>Date</th><th>Bank description</th><th>Coded to</th><th class="amt">Amount</th><th>Status</th></tr></thead>
@@ -181,6 +221,11 @@ footer{border-top:1px solid var(--rule);padding-block:22px 36px;color:var(--dim)
     </table></div>
     <div class="hint" id="rHint">Opening balance on 1 Sep: <span class="num" id="rOpen"></span>. The yellow line has no clear purpose, so it goes to Suspense and onto the client query list.</div>
   </div>
+  <div class="close" aria-label="Month-end close checklist, sample client">
+    <span class="label"><span id="hClient"></span>, <span id="hPeriod"></span></span>
+    <h3>Month-end close</h3>
+    <ul id="steps"></ul>
+  </div></div>
 </section>
 
 <section class="wrap">
@@ -201,6 +246,8 @@ footer{border-top:1px solid var(--rule);padding-block:22px 36px;color:var(--dim)
 
 <section id="reports" class="wrap">
   <div class="sh"><div><h2>The month-end pack</h2><p>What the client receives after the close. Sample figures, generated as real double-entry books so every total ties out.</p></div></div>
+  <h3 style="margin-bottom:12px">Where each $1 of revenue went</h3>
+  <div class="dollar" id="dollar"></div>
   <div class="reports">
     <div class="stmt"><h3>Profit &amp; Loss</h3><div class="who" id="plWho"></div><div id="pl"></div></div>
     <div class="stmt"><h3>Balance Sheet</h3><div class="who" id="bsWho"></div><div id="bs"></div></div>
@@ -256,9 +303,6 @@ const day = d => new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: 
 
 $("hClient").textContent = D.client.name;
 $("hPeriod").textContent = D.client.period;
-$("hTx").textContent = D.kpi.transactions;
-$("hSusp").textContent = fmt(D.query[0].amount);
-$("hNet").textContent = "$" + fmt(D.pl.net_income);
 
 /* reconciliation */
 const rows = D.bank.rows;
@@ -266,10 +310,59 @@ const done = new Set();
 $("rStmt").textContent = fmt(D.bank.closing);
 $("rOpen").textContent = "$" + fmt(D.bank.opening);
 $("rRows").innerHTML = rows.map((r, i) => `<tr class="r" data-i="${i}" tabindex="0">
-  <td>${day(r.date)}</td><td>${r.desc}</td><td>${r.account}</td>
+  <td>${day(r.date)}</td><td>${r.desc}</td><td class="ac"></td>
   <td class="amt ${r.amount > 0 ? "in" : ""}">${fmt(r.amount)}</td>
   <td><span class="st">Unmatched</span></td></tr>`).join("");
 const trs = [...document.querySelectorAll("tr.r")];
+
+/* wrong answers a beginner would pick, and the reason the right one is right */
+const PICK = {
+  "Inventory": [["Office Supplies", "Contractors"], "Materials for products you sell are stock. They sit in Inventory until the candle sells."],
+  "Software Subscriptions": [["Sales", "Advertising"], "It's the monthly fee for the shop software, so it goes with the other subscriptions."],
+  "Rent": [["Owner's Draw", "Utilities"], "The studio is a business space, so this is Rent."],
+  "Stripe Clearing": [["Sales", "Merchant Fees"], "A payout is sales with the fees already taken out. Through a clearing account, both the full sale and the fee show up."],
+  "PayPal Clearing": [["Sales", "Owner's Equity"], "This only moves money you already recorded when the customers paid. Booking it as Sales would count it twice."],
+  "Utilities": [["Rent", "Bank Fees"], "Power and water are Utilities."],
+  "Postage and Shipping": [["Inventory", "Advertising"], "Labels for sending orders are a shipping cost, not stock."],
+  "Contractors": [["Advertising", "Owner's Draw"], "You paid a person for a job, so it goes to Contractors, ready for year-end forms."],
+  "Business Credit Card": [["Office Supplies", "Bank Fees"], "Paying the card isn't a new expense. The purchases were booked when the card was used."],
+  "Owner's Draw": [["Contractors", "Rent"], "Money the owner takes out isn't a business expense, so it stays off the Profit & Loss."],
+  "Bank Fees": [["Merchant Fees", "Software Subscriptions"], "The bank's own monthly charge is a Bank Fee. Merchant Fees are for card processing."],
+  "Suspense": [["Owner's Draw", "Contractors"], "Nobody recognizes account 4471. I don't guess: it waits in Suspense and the client gets a question."]
+};
+let open = -1, first = 0, asked = 0;
+function ask(i) {
+  document.querySelectorAll("tr.ask").forEach(x => x.remove());
+  trs.forEach((tr, k) => tr.classList.toggle("open", k === i));
+  open = i; if (i < 0) return;
+  const a = rows[i].account, [wrong, why] = PICK[a], opts = [...wrong]; opts.splice(i % 3, 0, a);
+  const el = document.createElement("tr"); el.className = "ask"; let clean = true;
+  el.innerHTML = `<td colspan="${matchMedia("(max-width:620px)").matches ? 3 : 5}"><div class="q">Where does \u201c${rows[i].desc}\u201d belong?</div><div class="pick">${opts.map(o => `<button type="button">${o}</button>`).join("")}</div><div class="why" aria-live="polite"></div></td>`;
+  trs[i].after(el);
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    if (done.has(i)) return;
+    if (b.textContent !== a) { clean = false; b.classList.add("no"); el.querySelector(".why").textContent = `Not ${b.textContent}. ` + why; return; }
+    asked++; if (clean) first++; done.add(i); render();
+    $("rHint").textContent = `${a}. ${why} First-try score: ${first} of ${asked}.`;
+    const n = rows.findIndex((_, k) => !done.has(k)); ask(n);
+  }));
+}
+/* the scale: tilts toward the heavier side, level at 0.00 */
+let ang = 0, goal = 0, raf = 0;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tilt() {
+  ang = calm ? goal : ang + (goal - ang) * .12; const r = ang * Math.PI / 180, x = 190 * Math.cos(r), y = 190 * Math.sin(r);
+  $("beam").setAttribute("transform", `rotate(${ang} 260 92)`);
+  $("panL").setAttribute("transform", `translate(${260 - x} ${92 - y})`); $("panR").setAttribute("transform", `translate(${260 + x} ${92 + y})`);
+  raf = Math.abs(goal - ang) > .02 ? requestAnimationFrame(tilt) : 0;
+}
+const STEPS = [
+  ["Bank lines coded", () => done.size === rows.length, () => `${done.size} of ${rows.length}`],
+  ["Stripe and PayPal cleared", () => rows.every((r, i) => !/Clearing/.test(r.account) || done.has(i)), ok => ok ? "Done" : "Open"],
+  ["Mystery transfer sent to client", () => rows.every((r, i) => !r.flag || done.has(i)), ok => ok ? "Asked" : "Open"],
+  ["Checking account reconciled", () => done.size === rows.length, ok => ok ? "0.00" : "Open"],
+  ["P&amp;L and Balance Sheet sent", () => done.size === rows.length, ok => ok ? "Sent" : "Waiting"]
+];
 function render() {
   let book = D.bank.opening;
   trs.forEach((tr, i) => {
@@ -277,6 +370,7 @@ function render() {
     if (on) book += r.amount;
     tr.classList.toggle("done", on && !r.flag);
     tr.classList.toggle("parked", on && r.flag);
+    tr.querySelector(".ac").textContent = on ? r.account : "";
     tr.querySelector(".st").textContent = on ? (r.flag ? "Suspense · asked client" : "Matched") : "Unmatched";
   });
   const diff = Math.round((D.bank.closing - book) * 100) / 100;
@@ -284,16 +378,28 @@ function render() {
   $("rDiff").textContent = fmt(diff);
   $("rDiffBox").classList.toggle("ok", diff === 0);
   $("rDiff").textContent = diff === 0 ? "0.00 ✓" : fmt(diff);
+  const all = done.size === rows.length;
+  $("sL").textContent = fmt(D.bank.closing); $("sR").textContent = fmt(book); $("sD").textContent = fmt(diff);
+  goal = Math.max(-13, Math.min(13, -diff / 260)); if (!raf) raf = requestAnimationFrame(tilt);
+  $("stamp").classList.toggle("on", all && diff === 0);
+  $("steps").innerHTML = STEPS.map(([n, f, v]) => { const ok = f(); return `<li><span class="tick ${ok ? "" : "o"}">${ok ? "✓" : ""}</span><div>${n}</div><span class="num">${v(ok)}</span></li>`; }).join("");
 }
 trs.forEach(tr => {
-  const t = () => { const i = +tr.dataset.i; done.has(i) ? done.delete(i) : done.add(i); render(); };
+  const t = () => { const i = +tr.dataset.i; if (done.has(i)) { done.delete(i); render(); ask(i); } else ask(open === i ? -1 : i); };
   tr.addEventListener("click", t);
   tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
 });
-$("rAll").addEventListener("click", () => {
-  rows.forEach((_, i) => setTimeout(() => { done.add(i); render(); }, i * 70));
-});
-$("rReset").addEventListener("click", () => { done.clear(); render(); });
+let run = 0;
+function finish() {
+  const me = ++run; ask(-1); let k = 0;
+  rows.forEach((_, i) => { if (!done.has(i)) setTimeout(() => { if (me === run) { done.add(i); render(); } }, 110 * k++); });
+}
+$("rAll").addEventListener("click", finish);
+$("heroGo").addEventListener("click", () => {
+  const s = document.querySelector(".scale"); if (s.getBoundingClientRect().bottom > innerHeight) s.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+  if (done.size === rows.length) { run++; done.clear(); render(); setTimeout(finish, 500); } else finish(); });
+$("rReset").addEventListener("click", () => { run++; done.clear(); first = asked = 0; render(); ask(0); });
+ask(0);
 render();
 
 /* statements */
@@ -319,6 +425,10 @@ $("bs").innerHTML =
   line("Total equity", D.bs.total_equity, "tot") +
   line("Liabilities + equity", D.bs.total_liabilities + D.bs.total_equity, "grand") +
   `<span class="badge">Balanced ✓ assets equal liabilities plus equity</span>`;
+{
+  const parts = [["Materials", D.pl.cogs, "#7a5a00"], ["Running costs", sumObj(D.pl.opex), "#a33a26"], ["Kept as profit", D.pl.net_income, "#0b6b48"]];
+  $("dollar").innerHTML = parts.map(([n, v, c]) => { const w = v / D.pl.revenue * 100; return `<div style="width:${w}%;background:${c}"><b>${Math.round(w)}¢</b><span>${n}</span></div>`; }).join("");
+}
 const q = D.query[0];
 $("qItem").textContent = q.item; $("qDate").textContent = day(q.date) + " · parked in " + q.parked_in;
 $("qText").textContent = q.question; $("qAmt").textContent = "$" + fmt(q.amount);
