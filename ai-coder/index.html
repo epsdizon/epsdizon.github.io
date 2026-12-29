@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eugene Dizon | AI Coder</title>
+<meta name="description" content="AI-assisted developer (vibe coder) who turns plain-language ideas into live browser games, websites, Excel tools and automation.">
+<meta property="og:title" content="Eugene Dizon | AI Coder">
+<meta property="og:description" content="Live browser games, websites, Excel tools and automation, built with AI coding agents.">
+<link rel="canonical" href="https://ai.paowiiilabs.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23000%22/><path d=%22M8 9l7 7-7 7M17 23h8%22 stroke=%22%23b8f5d0%22 stroke-width=%223%22 fill=%22none%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--bg:#fff;--soft:#444;--mint:#b8f5d0;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5vw,4.1rem)}h2{font-size:clamp(1.9rem,4vw,3rem)}h3{font-size:1.35rem}
+a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px var(--mint)}
+.in{max-width:1220px;margin:auto}.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid #000;font-weight:700;text-decoration:none;background:#fff}
+.btn.on{background:#000;color:#fff}.btn:hover{background:var(--mint);color:#000}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(760px,94vh)}
+.say{padding:26px max(5vw,18px) 48px;display:flex;flex-direction:column}
+.say nav{display:flex;justify-content:space-between;gap:16px;font-weight:700}.say nav a{text-decoration:none}
+.say .mid{margin:auto 0;padding-top:44px}.say p{font-size:1.13rem;max-width:48ch;margin-top:18px;color:var(--soft)}
+.play{background:var(--mint);display:flex;flex-direction:column;padding:26px max(3vw,18px);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.play header{display:flex;justify-content:space-between;gap:14px;font-weight:700}
+.play canvas{flex:1;width:100%;min-height:300px;display:block}
+.play p{font-size:.95rem}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.play canvas{height:300px;flex:none}}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px;margin-top:36px}
+.g{text-decoration:none;display:block}.g img{width:100%;aspect-ratio:1200/630;object-fit:cover;border:2px solid #000}
+.g h3{margin-top:14px}.g p{color:var(--soft);margin-top:4px}.g:hover h3{text-decoration:underline}
+.g small{font-size:.92rem;font-weight:600;display:block;margin-top:6px}
+@media(max-width:680px){.games{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:1.12rem;max-width:62ch;margin-top:14px;color:var(--soft)}
+.blk{background:#000;color:#fff}.blk .lede{color:#cfcfcf}
+.tools{margin-top:34px}.tools>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;border-top:1px solid #555;padding:24px 0}
+.tools p{color:#dcdcdc}.tools b{color:var(--mint);font-weight:700}
+@media(max-width:720px){.tools>div{grid-template-columns:minmax(0,1fr)}}
+.how{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:34px;border:2px solid #000}
+.how li{list-style:none;padding:20px 18px 24px;border-right:2px solid #000}.how li:last-child{border:0;background:var(--mint)}
+.how{padding:0}.how b{display:block;font:700 1.15rem "Space Grotesk",sans-serif;margin-bottom:6px}.how span{font-size:.95rem}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr)}.how li{border-right:0;border-bottom:2px solid #000}}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 36px;margin-top:30px}.stack p{color:var(--soft);margin-top:4px}
+@media(max-width:720px){.stack{grid-template-columns:minmax(0,1fr)}}
+.end{background:var(--mint)}
+footer{padding:22px max(5vw,18px) 40px;font-size:.88rem;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="say">
+    <nav><a href="#">Eugene Dizon</a><span><a href="#built">Built</a>&ensp;<a href="#how">How</a>&ensp;<a href="#contact">Contact</a></span></nav>
+    <div class="mid">
+      <h1>You describe it in plain words. I ship it with AI.</h1>
+      <p>I'm an AI-assisted developer, or vibe coder, in Pampanga, Philippines. I direct AI coding agents to build browser games, websites, spreadsheet tools and automation, then test them until they hold up.</p>
+      <div class="btns"><a class="btn on" href="#built">See what's live</a><a class="btn" href="Eugene_Dizon_Resume_AI_Coder.pdf" download>Download resume</a></div>
+    </div>
+  </div>
+  <div class="play" id="play" tabindex="0" role="button" aria-label="Mini game: tap, click or press space to jump the tricycle over potholes and crates">
+    <header><span>Tap to jump</span><span id="score">0</span></header>
+    <canvas id="c"></canvas>
+    <p>A small game made for this page. The bigger ones are below.</p>
+  </div>
+</section>
+
+<section class="band" id="built"><div class="in">
+  <h2>Live and playable now</h2>
+  <p class="lede">Free in the browser, on phones and computers, with online rooms for friends. No install.</p>
+  <div class="games">
+    <a class="g" href="https://paowiiilabs.com/neon-bangga/" target="_blank" rel="noopener"><img src="img/neon-bangga.jpg" alt="Neon Bangga: two battle cars clash in a neon arena"><h3>Neon Bangga</h3><p>Build a 3D battle car from parts and ram your rivals off a neon rooftop. Parts are balanced by thousands of simulated fights.</p><small>1 to 4 players, three.js, Blender</small></a>
+    <a class="g" href="https://feartheslipper.paowiiilabs.com" target="_blank" rel="noopener"><img src="img/fear-the-slipper.jpg" alt="Fear the Slipper: pixel-art heroes and a crocodile boss"><h3>Fear the Slipper</h3><p>A 16-bit horde survivor set in a cursed Philippines, with eight-player rooms, sign-in and monthly leaderboards.</p><small>1 to 8 players, JavaScript, Cloudflare</small></a>
+    <a class="g" href="https://paowiiilabs.com/trumpo/" target="_blank" rel="noopener"><img src="img/trumpo.jpg" alt="Trumpo: wooden tops colliding in a festival ring"><h3>Trumpo</h3><p>Pull the cord, launch your top and knock your friends out of the ring.</p><small>1 to 8 players</small></a>
+    <a class="g" href="https://paowiiilabs.com/e-trike/" target="_blank" rel="noopener"><img src="img/e-trike.jpg" alt="E-Trike: electric trikes racing through a Christmas street"><h3>E-Trike</h3><p>Race electric trikes down a street dressed for Christmas, or drive a shift and bring people home.</p><small>1 to 8 players</small></a>
+  </div>
+  <p class="lede">They live on <a href="https://paowiiilabs.com" target="_blank" rel="noopener">paowiiilabs.com</a>, a game store page I also built and host. Another one, <a href="https://epsdizon.github.io/dink-with-paowiii/bike-floridablanca/" target="_blank" rel="noopener">Bike Floridablanca</a>, is my home town as a 3D bike ride, rebuilt from open map and satellite data.</p>
+</div></section>
+
+<section class="band blk"><div class="in">
+  <h2>Tools that do real work</h2>
+  <div class="tools">
+    <div><h3>One-button shipment report</h3><p>An eight-module Excel VBA tool that takes daily files from <b>nine freight forwarders</b>, repairs dates and errors, removes duplicates, fills the air and ocean dashboards and scores each forwarder's data quality. <a href="https://logistics.paowiiilabs.com/#case">Try the sample</a>.</p></div>
+    <div><h3>Ad localization pipeline</h3><p>Python and FFmpeg scripts that fit translated voices to the picture, build word-timed captions and check loudness, repeated words and black frames. Used on <b>180+ delivered ad versions</b>.</p></div>
+    <div><h3>Animated videos drawn in code</h3><p>Reusable engines in JavaScript, three.js and Blender Python that turn a script into a finished video. One 18-second result reached <b>61,000 views</b> in two days.</p></div>
+    <div><h3>Interactive pages</h3><p>A bank reconciliation you can click through, a data-cleaning demo, a 3D clinic plan and this portfolio. <a href="https://bookkeeping.paowiiilabs.com/#reconcile">Try the reconciliation</a>.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+  <h2>How a build goes</h2>
+  <ol class="how">
+    <li><b>Brief</b><span>You explain it like you would to a friend. I write down what it must do, and what it must not.</span></li>
+    <li><b>Plan</b><span>I split the work into pieces and choose the simplest tools that fit.</span></li>
+    <li><b>Build</b><span>AI agents write the code in parallel. I steer, compare and throw away what's weak.</span></li>
+    <li><b>Test</b><span>Scripts play every mode on phone and desktop sizes. Reported faults are fixed first.</span></li>
+    <li><b>Ship</b><span>It goes live on your address, with notes so the next person can change it.</span></li>
+  </ol>
+  <p class="lede">I build with AI coding agents and say so. The brief, the testing and the result are on me.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>What I work with</h2>
+  <div class="stack">
+    <div><h3>AI tools</h3><p>Claude Code with parallel agents, ElevenLabs, Google Flow, Kling, HyperFrames</p></div>
+    <div><h3>Web and games</h3><p>HTML, CSS, JavaScript, three.js, canvas, WebSocket rooms, Cloudflare Workers, GitHub Pages</p></div>
+    <div><h3>Data and automation</h3><p>Python, FFmpeg, Excel VBA, Google Sheets, Blender Python</p></div>
+  </div>
+</div></section>
+
+<section class="band end" id="contact"><div class="in">
+  <h2>What would you build if coding wasn't the hard part?</h2>
+  <p class="lede" style="color:#1d3a29">Send it in two or three sentences. A rough idea is enough.</p>
+  <div class="btns"><a class="btn on" href="mailto:epsdizon@gmail.com">epsdizon@gmail.com</a><a class="btn" href="https://github.com/epsdizon" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/epsdizon/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="Eugene_Dizon_Resume_AI_Coder.pdf" download>Resume (PDF)</a></div>
+</div></section>
+<footer><div class="in">Eugene Dizon, Pampanga, Philippines.</div></footer>
+
+<script>
+{
+/* mini game: an e-trike, potholes and crates */
+const el=document.getElementById("play"),cv=document.getElementById("c"),g=cv.getContext("2d"),sc=document.getElementById("score");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,y=0,vy=0,t=0,obs=[],pts=0,best=0,state="idle",last=0,seen=true;
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw()};
+const reset=()=>{y=0;vy=0;obs=[{x:W+160,k:0}];pts=0;t=0;state="run"};
+const jump=()=>{if(state!=="run"){if(state==="idle"||performance.now()-t>350)reset();last=performance.now();requestAnimationFrame(loop);return}if(y===0)vy=640};
+const road=()=>H*.76;
+function trike(x,b,w){
+  g.fillStyle="#000";g.beginPath();g.roundRect(x+4,b-54,50,38,7);g.fill();g.fillRect(x-2,b-62,66,7);
+  g.fillStyle="#b8f5d0";g.fillRect(x+30,b-49,18,16);g.fillRect(x+10,b-49,15,16);
+  g.strokeStyle="#000";g.lineWidth=5;g.beginPath();g.moveTo(x+54,b-24);g.lineTo(x+70,b-24);g.lineTo(x+64,b-46);g.moveTo(x+70,b-24);g.lineTo(x+74,b-10);g.stroke();
+  for(const q of [16,74]){g.fillStyle="#000";g.beginPath();g.arc(x+q,b-9,10,0,7);g.fill();g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.moveTo(x+q-6*Math.cos(w),b-9-6*Math.sin(w));g.lineTo(x+q+6*Math.cos(w),b-9+6*Math.sin(w));g.stroke()}
+}
+function draw(){
+  if(!W)return;const r=road(),s=state==="run"?(pts*7)%W:0;g.clearRect(0,0,W,H);
+  g.fillStyle="#8fdcb0";g.beginPath();g.moveTo(0,r);for(let i=0;i<=8;i++)g.lineTo(i*W/8,r-H*(.18+.2*((i*37)%5)/5));g.lineTo(W,r);g.fill();
+  g.fillStyle="#fff";g.beginPath();g.arc(W*.88,H*.16,Math.min(W,H)*.09,0,7);g.fill();
+  g.strokeStyle="#000";g.lineWidth=3;for(let i=-1;i<3;i++){const x=i*W/2-((s*.6)%(W/2))+W*.3;g.beginPath();g.moveTo(x,r);g.lineTo(x,r-H*.36);g.moveTo(x-18,r-H*.32);g.lineTo(x+18,r-H*.32);g.stroke()}
+  g.fillStyle="#000";g.fillRect(0,r,W,4);g.fillStyle="#fff";for(let i=-1;i<9;i++)g.fillRect(i*W/7-((pts*9)%(W/7)),r+(H-r)*.42,W/16,6);
+  for(const o of obs){if(o.k){g.fillStyle="#fff";g.strokeStyle="#000";g.lineWidth=4;g.beginPath();g.rect(o.x,r-32,32,32);g.moveTo(o.x,r-32);g.lineTo(o.x+32,r);g.fill();g.stroke()}else{g.fillStyle="#000";g.beginPath();g.ellipse(o.x+24,r+7,28,9,0,0,7);g.fill()}}
+  trike(W*.14,r-y,pts*.6);
+  if(state!=="run"){g.fillStyle="#000";g.font='700 '+Math.min(30,W*.07)+'px "Space Grotesk",sans-serif';g.textAlign="center";g.fillText(state==="idle"?"Jump the potholes":"Ouch. "+Math.floor(pts/10)+" metres",W*.44,H*.24)}
+}
+function loop(n){
+  if(state!=="run")return;const d=Math.min(.033,(n-last)/1000);last=n;
+  if(seen){const v=(calm?200:270)+Math.min(260,pts*.9);pts+=d*30;vy-=1750*d;y=Math.max(0,y+vy*d);if(y===0&&vy<0)vy=0;
+    for(const o of obs)o.x-=v*d;obs=obs.filter(o=>o.x>-70);const l=obs[obs.length-1];
+    if(!l||l.x<W-v*(.95+Math.random()*.9))obs.push({x:Math.max(W,(l?l.x:0)+v*.95)+30,k:Math.random()<.5?1:0});
+    const x=W*.14;for(const o of obs)if(o.k?(o.x<x+72&&o.x+32>x+10&&y<30):(o.x+8<x+76&&o.x+40>x+14&&y<4)){state="over";t=performance.now();best=Math.max(best,pts)}
+    sc.textContent=Math.floor(pts/10)+(best?" / best "+Math.floor(best/10):"");draw()}
+  requestAnimationFrame(loop);
+}
+el.addEventListener("pointerdown",jump);
+el.addEventListener("keydown",e=>{if(e.key===" "||e.key==="ArrowUp"||e.key==="Enter"){e.preventDefault();if(!e.repeat)jump()}});
+const io=new IntersectionObserver(a=>{seen=a[0].isIntersecting});io.observe(el);
+const ro=new ResizeObserver(size);ro.observe(cv);
+document.fonts&&document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>

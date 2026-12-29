@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eugene Dizon | Social Media Page Manager</title>
+<meta name="description" content="Social media page manager for Facebook, Instagram and YouTube: content plans, Reels and Shorts, scheduling, comments, page ads and simple reports.">
+<meta property="og:title" content="Eugene Dizon | Social Media Page Manager">
+<meta property="og:description" content="I plan it, make it, post it and answer the comments.">
+<link rel="canonical" href="https://social.paowiiilabs.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ffc629%22/><path d=%22M7 9h18v11H16l-5 5v-5H7z%22 fill=%22%231c1712%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1712;--soft:#5d5348;--line:#e6ded2;--mango:#ffc629;--red:#d8361f;--leaf:#2c6a4c;--paper:#fff;--k:#0f4c5c;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,4.4rem)}h2{font-size:clamp(1.9rem,4vw,2.9rem)}h3{font-size:1.35rem}
+a{color:inherit}img,video{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{max-width:1180px;margin:auto}
+.band{padding:clamp(44px,6vw,84px) max(5vw,18px)}
+.lede{font-size:1.15rem;max-width:58ch;margin-top:14px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);font-weight:700;text-decoration:none}
+.btn.on{background:var(--ink);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700;margin-bottom:clamp(28px,5vw,56px)}
+.top nav{display:flex;gap:20px}.top a{text-decoration:none}.top nav a:hover{text-decoration:underline}
+
+.hero{background:var(--mango);padding-top:22px}
+.hero .lede{color:#40351f}
+.board{background:#fff;border-radius:18px;margin-top:38px;padding:20px;box-shadow:0 18px 0 -8px rgba(28,23,18,.14)}
+.board header{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.board header b{font:800 1.25rem Gabarito,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;font-weight:600}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day>b{display:block;padding:0 2px 8px;font-size:.95rem}
+.post{border-radius:9px;padding:8px 10px;margin-bottom:7px;color:#fff;font-size:.86rem;line-height:1.25;font-weight:600}
+.post small{display:block;font-size:.8rem;font-weight:400;opacity:.92}
+.post mark{display:inline-block;margin-top:5px;background:var(--mango);color:var(--ink);border-radius:5px;padding:1px 7px;font-weight:700}
+.K{background:var(--k)}.G{background:var(--red)}.C{background:var(--leaf)}
+@media(max-width:860px){.week{display:flex;overflow-x:auto;margin-inline:-20px;padding:0 20px 8px;scroll-snap-type:x proximity}.day{flex:0 0 200px;scroll-snap-align:start}}
+
+.case{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,68px);align-items:center;margin-top:52px}
+.case:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+.case:nth-of-type(even) .vid{order:2}
+.vid video{width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;object-fit:cover}
+.case .big{font:800 clamp(3.2rem,9vw,6.2rem)/.95 Gabarito,sans-serif;letter-spacing:-.02em;margin:8px 0 6px}
+.case p{max-width:56ch;margin-top:12px}.case .src{font-size:.9rem;color:var(--soft)}
+@media(max-width:720px){.case,.case:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.case:nth-of-type(even) .vid{order:0}.vid{max-width:270px}}
+
+.dark{background:#123c33;color:#fff}.dark .lede{color:#cfe2d8}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.pg{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.pg .cv{aspect-ratio:16/9;object-fit:cover;width:100%}
+.pg .pf{width:76px;height:76px;border-radius:50%;border:4px solid #fff;margin:-42px 0 0 18px}
+.pg div{padding:8px 20px 22px}.pg p{font-size:.97rem;margin-top:6px;color:var(--soft)}
+.pg span{display:inline-block;margin-top:12px;font-weight:700;text-decoration:underline}
+@media(max-width:860px){.pages{grid-template-columns:minmax(0,1fr);max-width:480px}}
+
+.does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:26px}
+.does div{padding:20px 0;border-top:2px solid var(--ink)}.does p{color:var(--soft);margin-top:4px}
+@media(max-width:720px){.does{grid-template-columns:minmax(0,1fr)}}
+.local{background:#fbe9e5}
+.local ul{padding-left:20px;margin-top:16px;max-width:66ch}.local li{margin-top:8px}
+.end{background:var(--mango)}
+footer{padding:22px max(5vw,18px) 40px;font-size:.88rem;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="in">
+  <div class="top"><a href="#">Eugene Dizon</a><nav><a href="#results">Results</a><a href="#pages">Pages</a><a href="#contact">Contact</a></nav></div>
+  <h1>I plan it, make it, post it and answer the comments.</h1>
+  <p class="lede">I'm a social media page manager in Pampanga, Philippines. Five years of running Facebook pages for local businesses, and three pages of my own that I fill with original videos.</p>
+  <div class="btns"><a class="btn on" href="mailto:epsdizon@gmail.com">Email me about your page</a><a class="btn" href="Eugene_Dizon_Resume_Social_Media_Manager.pdf" download>Download resume</a></div>
+  <div class="board" aria-label="Posting plan, December 25 to 29, 2026">
+    <header><b>Five real days across my three pages</b><div class="key"><span><i class="K"></i>Kwento King Kantu</span><span><i class="G"></i>Geek Pao, US Eastern time</span><span><i class="C"></i>Cozy Ani Tavern</span></div></header>
+    <div class="week" id="week" tabindex="0"></div>
+  </div>
+</div></section>
+
+<section class="band" id="results"><div class="in">
+  <h2>What the posts did</h2>
+  <article class="case">
+    <div class="vid"><video src="https://epsdizon.github.io/ugc/videos/kwento-ang-bubong.mp4" poster="https://epsdizon.github.io/ugc/posters/kwento-ang-bubong.jpg" controls playsinline preload="none"></video></div>
+    <div><h3>An 18-second joke about fixing your roof</h3><div class="big">61,000 views</div>
+      <p>That was the first two days on YouTube Shorts, on a channel less than a week old. I studied short videos that hold people to the end, wrote our own story around something every Filipino household knows, and kept it wordless so nobody has to read. The next one in the series reached 28,000 in its first day.</p>
+      <p class="src">Public YouTube counts, December 30, 2026. Most of the channel's other Shorts are still under 100 views, which is why this format now gets more slots.</p></div>
+  </article>
+  <article class="case">
+    <div class="vid"><video src="https://epsdizon.github.io/ugc/videos/geek-pao-d20.mp4" poster="https://epsdizon.github.io/ugc/posters/geek-pao-d20.jpg" controls playsinline preload="none"></video></div>
+    <div><h3>Small page ads, checked every day</h3><div class="big">32 to 490</div>
+      <p>Followers on Kwento King Kantu from December 23 to 25, after I put a ₱129-a-day ad behind the page itself instead of a single post, along with sharing in groups that allow it.</p>
+      <p>Geek Pao targets the United States, where followers cost more. Its ad brought 54 follows at about ₱17 each in six days, taking the page from 13 to 70. I waited for a full US day of data before judging it, then left the settings alone because the price held steady.</p></div>
+  </article>
+  <article class="case">
+    <div class="vid"><video src="https://epsdizon.github.io/ugc/videos/cozy-ani-tavern-adobo.mp4" poster="https://epsdizon.github.io/ugc/posters/cozy-ani-tavern-adobo.jpg" controls playsinline preload="none"></video></div>
+    <div><h3>A new brand on two sites</h3><div class="big">One evening</div>
+      <p>Cozy Ani Tavern got its name, profile picture, covers, page details and matching YouTube channel on December 28. The first Short, chicken adobo, went up the next day with the full recipe ready as its first comment, and passed 1,000 views on YouTube overnight.</p></div>
+  </article>
+</div></section>
+
+<section class="band dark" id="pages"><div class="in">
+  <h2>Pages I own and run</h2>
+  <p class="lede">Three audiences, three voices. Each page has its own look, posting times and house rules.</p>
+  <div class="pages">
+    <a class="pg" href="https://www.facebook.com/kwentokingkantu" target="_blank" rel="noopener"><img class="cv" src="img/kwento-cover.jpg" alt="Kwento King Kantu cover: neighbours at a sari-sari store at night"><img class="pf" src="img/kwento-profile.jpg" alt=""><div><h3>Kwento King Kantu</h3><p>Tagalog stories, comedy and everyday explainers for Filipinos. Three videos on most days.</p><span>Open the page</span></div></a>
+    <a class="pg" href="https://www.facebook.com/geekpao" target="_blank" rel="noopener"><img class="cv" src="img/geek-cover.jpg" alt="Geek Pao cover: five steamed-bun mascots in costume"><img class="pf" src="img/geek-profile.jpg" alt=""><div><h3>Geek Pao</h3><p>Comics, games and cards in English for a US audience, timed to US evenings, on Facebook and Instagram.</p><span>Open the page</span></div></a>
+    <a class="pg" href="https://www.facebook.com/cozyanitavern" target="_blank" rel="noopener"><img class="cv" src="img/cozy-cover.jpg" alt="Cozy Ani Tavern cover: a cottage kitchen by a stream"><img class="pf" src="img/cozy-profile.jpg" alt=""><div><h3>Cozy Ani Tavern</h3><p>Quiet anime cooking videos of dishes from around the world. The newest page.</p><span>Open the page</span></div></a>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What I can take off your hands</h2>
+  <div class="does">
+    <div><h3>Content plan</h3><p>A monthly calendar with topics, formats and posting times that suit where your customers live.</p></div>
+    <div><h3>Reels, Shorts and graphics</h3><p>Filmed, animated or AI-made, with captions, covers and first comments. I edit them myself.</p></div>
+    <div><h3>Scheduling</h3><p>Facebook, Instagram and YouTube filled ahead of time, with AI labels and page rules respected.</p></div>
+    <div><h3>Comments and inbox</h3><p>Questions answered in your tone, complaints handled calmly, and anything serious passed to you.</p></div>
+    <div><h3>Page and post ads</h3><p>Small Meta budgets, one clear goal, and your approval on every amount before it is spent.</p></div>
+    <div><h3>Plain reports</h3><p>What was posted, what worked, what each follower or message cost, and what changes next month.</p></div>
+  </div>
+</div></section>
+
+<section class="band local"><div class="in">
+  <h2>Before my own pages: local businesses</h2>
+  <p class="lede">Freelance social media manager, September 2020 to October 2025.</p>
+  <ul>
+    <li>Managed the Facebook pages of a milk tea shop, a pharmacy and a dental office.</li>
+    <li>Wrote and scheduled the captions and graphics.</li>
+    <li>Answered customer questions and complaints.</li>
+    <li>Ran their Meta ads and changed the approach based on the numbers.</li>
+  </ul>
+  <p style="margin-top:20px">Tools I use: Meta Business Suite, Meta ads, YouTube Studio, Canva, CapCut, Descript, ElevenLabs, Google Flow, Google Sheets.</p>
+</div></section>
+
+<section class="band end" id="contact"><div class="in">
+  <h2>Send me your page link</h2>
+  <p class="lede" style="color:#40351f">Tell me who your customers are, how often you post now, and what you want more of: messages, orders or followers.</p>
+  <div class="btns"><a class="btn on" href="mailto:epsdizon@gmail.com">epsdizon@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/epsdizon/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="Eugene_Dizon_Resume_Social_Media_Manager.pdf" download>Resume (PDF)</a><a class="btn" href="https://ugc.paowiiilabs.com/#pages">More of my videos</a></div>
+</div></section>
+<footer><div class="in">Eugene Dizon, Pampanga, Philippines. Numbers are from my own pages, read between December 23 and 30, 2026.</div></footer>
+<script>
+{
+/* page, time, title, result */
+const WEEK=[
+["Fri, Dec 25",[["K","10 AM","Parol drama, full movie"],["K","3 PM","Are your Christmas lights safe?"],["K","7 PM","Tita vs pamangkin comedy"],["G","3 PM","Who dies in Doomsday"],["G","8 PM","Three brothers tricked Death"]]],
+["Sat, Dec 26",[["K","12 PM","Law in the kanto"],["K","3 PM","Fix a clogged sink"],["K","7 PM","Why Medium costs almost as much as Large"],["G","3 PM","Why Doom hates Cap"],["G","8 PM","They shot the Hulk into space"]]],
+["Sun, Dec 27",[["K","12 PM","Free karaoke, stick comedy"],["K","3 PM","Holiday travel tips"],["K","7 PM","Mga Bihag, part 1"],["G","3 PM","Your D20 has a secret"],["G","8 PM","The $3,000,000 card"]]],
+["Mon, Dec 28",[["K","12 PM","Fix the roof while it's sunny","61K views"],["K","3 PM","Are firecrackers legal?"],["K","7 PM","Mga Bihag, part 2"],["G","3 PM","Critics vs fans"],["G","8 PM","Doctor Doom was Iron Man"]]],
+["Tue, Dec 29",[["K","12 PM","Credit? Tomorrow!","28K views"],["K","3 PM","Fix a leaking faucet"],["C","6 PM","Chicken adobo","1.1K views"],["K","7 PM","Mga Bihag, part 3"],["G","3 PM","Battleworld: movie vs comics"]]]];
+document.getElementById("week").innerHTML=WEEK.map(([d,p])=>`<div class="day"><b>${d}</b>${p.map(([c,t,n,r])=>`<div class="post ${c}"><small>${t}</small>${n}${r?`<br><mark>${r}</mark>`:""}</div>`).join("")}</div>`).join("");
+const vs=[...document.querySelectorAll("video")];vs.forEach(v=>v.addEventListener("play",()=>vs.forEach(o=>o!==v&&o.pause())));
+}
+</script>
+</body>
+</html>
